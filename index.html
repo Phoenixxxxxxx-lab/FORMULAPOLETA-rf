@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Формула полёта</title>
+<link rel="canonical" href="https://formula-poleta.ru/">
+<script>
+(function () {
+  var t = '', d = '', p = 0;
+  try {
+    t = sessionStorage.getItem('fpTok.v2') || localStorage.getItem('fpTok.v2') || '';
+    p = localStorage.getItem('fpTok.v2') ? 1 : 0;
+    d = localStorage.getItem('fpDev.v2') || sessionStorage.getItem('fpDev.v2') || '';
+  } catch (e) {}
+  if (!/^[a-z0-9]{32}$/.test(t)) t = '';
+  if (!/^[0-9a-f]{32}$/.test(d)) d = '';
+  var h = location.hash.replace(/^#/, '').replace(/~fpm=.*$/, '');
+  var x = (t || d) ? '~fpm=' + t + '.' + d + '.' + p : '';
+  location.replace('https://formula-poleta.ru' + location.pathname + location.search + ((h || x) ? '#' + h + x : ''));
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://formula-poleta.ru/"></noscript>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0E15;color:#EEF1F7;font:16px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;text-align:center}a{color:#E0507F}</style>
+</head>
+<body><p>«Формула полёта» переехала на <a href="https://formula-poleta.ru/">formula-poleta.ru</a></p></body>
+</html>
